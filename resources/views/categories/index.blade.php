@@ -9,6 +9,11 @@
                 <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
             @endif
 
+            <form method="GET" action="{{ route('categories.index') }}" class="mb-4">
+                <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Search categories..."
+                       autocomplete="off" class="border-gray-300 rounded-md shadow-sm w-64">
+            </form>
+
             <div id="results">
                 <div class="bg-white shadow-sm sm:rounded-lg overflow-hidden">
                     <table class="min-w-full divide-y divide-gray-200">
@@ -35,4 +40,26 @@
             </div>
         </div>
     </div>
+
+    <script>
+        const searchBox = document.getElementById('search');
+        let timer;
+
+        searchBox.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(liveSearch, 300); // wait until typing stops
+        });
+
+        async function liveSearch() {
+            const search = searchBox.value;
+            const url = "{{ route('categories.index') }}?search=" + encodeURIComponent(search);
+            const response = await fetch(url);
+            const html = await response.text();
+
+            if (search !== searchBox.value) return; // a newer search is coming
+
+            const page = new DOMParser().parseFromString(html, 'text/html');
+            document.getElementById('results').innerHTML = page.getElementById('results').innerHTML;
+        }
+    </script>
 </x-app-layout>
