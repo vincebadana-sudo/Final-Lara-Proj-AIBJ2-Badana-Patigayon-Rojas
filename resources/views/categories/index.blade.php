@@ -23,6 +23,7 @@
                             <tr>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
@@ -30,9 +31,12 @@
                                 <tr>
                                     <td class="px-6 py-4">{{ $category->name }}</td>
                                     <td class="px-6 py-4">{{ $category->description ?? 'None' }}</td>
+                                    <td class="px-6 py-4 flex gap-3">
+                                        <a href="{{ route('categories.show', $category) }}" class="text-blue-600">View</a>
+                                    </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="2" class="px-6 py-4 text-center text-gray-500">No categories found.</td></tr>
+                                <tr><td colspan="3" class="px-6 py-4 text-center text-gray-500">No categories found.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
