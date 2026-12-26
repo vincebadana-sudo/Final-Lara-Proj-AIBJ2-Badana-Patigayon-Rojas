@@ -17,7 +17,7 @@
                 <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-md">Search</button>
             </form>
 
-            <div class="bg-white shadow-sm sm:rounded-lg overflow-hidden">
+            <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>

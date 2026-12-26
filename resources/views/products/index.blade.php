@@ -11,7 +11,7 @@
 
             <a href="{{ route('products.create') }}" class="inline-block mb-4 px-4 py-2 bg-gray-800 text-white rounded-md">+ Add Product</a>
 
-            <form method="GET" action="{{ route('products.index') }}" class="mb-4 flex gap-2">
+            <form method="GET" action="{{ route('products.index') }}" class="mb-4 flex flex-wrap gap-2">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Search products..."
                        class="border-gray-300 rounded-md shadow-sm w-64">
                 <select name="category" class="border-gray-300 rounded-md shadow-sm">
@@ -23,7 +23,7 @@
                 <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-md">Search</button>
             </form>
 
-            <div class="bg-white shadow-sm sm:rounded-lg overflow-hidden">
+            <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
