@@ -23,5 +23,6 @@ class DatabaseSeeder extends Seeder
 
         User::factory(8)->create();
         $this->call(ProductSeeder::class);
+        $this->call(SaleSeeder::class);
     }
 }
