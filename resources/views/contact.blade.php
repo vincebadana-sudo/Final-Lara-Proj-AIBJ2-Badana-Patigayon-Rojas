@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.site')
 
 @section('content')
 <div class="contact-page-wrapper" style="width: 100%; transition: background 0.3s ease, color 0.3s ease;">
