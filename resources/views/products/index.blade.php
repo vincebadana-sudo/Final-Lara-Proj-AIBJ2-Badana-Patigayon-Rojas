@@ -14,6 +14,12 @@
             <form method="GET" action="{{ route('products.index') }}" class="mb-4 flex gap-2">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Search products..."
                        class="border-gray-300 rounded-md shadow-sm w-64">
+                <select name="category" class="border-gray-300 rounded-md shadow-sm">
+                    <option value="">All categories</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" @selected(request('category') == $category->id)>{{ $category->name }}</option>
+                    @endforeach
+                </select>
                 <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-md">Search</button>
             </form>
 
@@ -22,6 +28,7 @@
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Price</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Stock</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
@@ -31,6 +38,7 @@
                         @forelse ($products as $product)
                             <tr>
                                 <td class="px-6 py-4">{{ $product->name }}</td>
+                                <td class="px-6 py-4">{{ $product->category->name ?? 'None' }}</td>
                                 <td class="px-6 py-4">₱{{ number_format($product->price, 2) }}</td>
                                 <td class="px-6 py-4">{{ $product->stock }}</td>
                                 <td class="px-6 py-4 flex gap-3">
@@ -44,7 +52,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="4" class="px-6 py-4 text-center text-gray-500">No products found.</td></tr>
+                            <tr><td colspan="5" class="px-6 py-4 text-center text-gray-500">No products found.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
