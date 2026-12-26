@@ -3,69 +3,92 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use Illuminate\Http\Request;    
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ProductController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the products, with search and pagination.
      */
     public function index(Request $request)
-{
-    $products = Product::query()
-        ->when($request->search, fn ($q, $s) => $q->where('name', 'like', "%{$s}%"))
-        ->latest()
-        ->paginate(5)
-        ->withQueryString();
+    {
+        $products = Product::query()
+            ->when($request->search, fn ($q, $s) => $q->where('name', 'like', "%{$s}%"))
+            ->latest()
+            ->paginate(5)
+            ->withQueryString();
 
-    return view('products.index', compact('products'));
-}
+        return view('products.index', compact('products'));
+    }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating a new product.
      */
     public function create()
     {
-        //
+        return view('products.create');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Validate and store a new product.
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
+        ]);
+
+        Product::create($data);
+
+        return redirect()->route('products.index')->with('success', 'Product created successfully.');
     }
 
     /**
-     * Display the specified resource.
+     * Display a single product.
      */
     public function show(Product $product)
     {
-        //
+        return view('products.show', compact('product'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing a product.
      */
     public function edit(Product $product)
     {
-        //
+        return view('products.edit', compact('product'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Validate and update a product.
      */
     public function update(Request $request, Product $product)
     {
-        //
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
+        ]);
+
+        $product->update($data);
+
+        return redirect()->route('products.index')->with('success', 'Product updated successfully.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a product. Admin only.
      */
     public function destroy(Product $product)
     {
-        //
+        Gate::authorize('delete-records');
+
+        $product->delete();
+
+        return redirect()->route('products.index')->with('success', 'Product deleted successfully.');
     }
 }
