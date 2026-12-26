@@ -63,6 +63,11 @@ class CategoryController extends Controller
     {
         Gate::authorize('delete-records');
 
+        if ($category->products()->exists()) {
+            return redirect()->route('categories.index')
+                ->with('error', 'This category still has products, so it was not deleted.');
+        }
+
         $category->delete();
 
         return redirect()->route('categories.index')->with('success', 'Category deleted successfully.');

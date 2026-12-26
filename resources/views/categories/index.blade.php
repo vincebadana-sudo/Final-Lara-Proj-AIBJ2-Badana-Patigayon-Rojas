@@ -9,6 +9,10 @@
                 <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
             @endif
 
+            @if (session('error'))
+                <div class="mb-4 p-4 bg-red-100 text-red-800 rounded">{{ session('error') }}</div>
+            @endif
+
             <a href="{{ route('categories.create') }}" class="inline-block mb-4 px-4 py-2 bg-gray-800 text-white rounded-md">+ Add Category</a>
 
             <form method="GET" action="{{ route('categories.index') }}" class="mb-4">
