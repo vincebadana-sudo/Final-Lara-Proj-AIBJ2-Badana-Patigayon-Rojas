@@ -2,64 +2,90 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use App\Models\Sale;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class SaleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    private function rules(): array
     {
-        //
+        return [
+            'product_id' => 'required|exists:products,id',
+            'quantity' => 'required|integer|min:1',
+            'sale_date' => 'required|date',
+            'customer_name' => 'nullable|string|max:100',
+            'status' => 'required|in:pending,completed,cancelled',
+        ];
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    public function index(Request $request)
+    {
+        $sales = Sale::with('product')
+            ->when($request->search, function ($q, $s) {
+                $q->where('customer_name', 'like', "%{$s}%")
+                  ->orWhereHas('product', fn ($p) => $p->where('name', 'like', "%{$s}%"));
+            })
+            ->latest('sale_date')
+            ->latest('id')
+            ->paginate(5)
+            ->withQueryString();
+
+        return view('sales.index', compact('sales'));
+    }
+
     public function create()
     {
-        //
+        $products = Product::orderBy('name')->get();
+
+        return view('sales.create', compact('products'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate($this->rules());
+
+        $product = Product::findOrFail($data['product_id']);
+        $data['total'] = $product->price * $data['quantity'];
+
+        Sale::create($data);
+
+        return redirect()->route('sales.index')->with('success', 'Sale recorded successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Sale $sale)
     {
-        //
+        $sale->load('product');
+
+        return view('sales.show', compact('sale'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Sale $sale)
     {
-        //
+        $products = Product::orderBy('name')->get();
+
+        return view('sales.edit', compact('sale', 'products'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Sale $sale)
     {
-        //
+        $data = $request->validate($this->rules());
+
+        $product = Product::findOrFail($data['product_id']);
+        $data['total'] = $product->price * $data['quantity'];
+
+        $sale->update($data);
+
+        return redirect()->route('sales.index')->with('success', 'Sale updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Sale $sale)
     {
-        //
+        Gate::authorize('delete-records');
+
+        $sale->delete();
+
+        return redirect()->route('sales.index')->with('success', 'Sale deleted successfully.');
     }
 }
