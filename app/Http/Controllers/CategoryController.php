@@ -17,4 +17,21 @@ class CategoryController extends Controller
 
         return view('categories.index', compact('categories'));
     }
+
+    public function create()
+    {
+        return view('categories.create');
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255|unique:categories,name',
+            'description' => 'nullable|string',
+        ]);
+
+        Category::create($data);
+
+        return redirect()->route('categories.index')->with('success', 'Category created successfully.');
+    }
 }

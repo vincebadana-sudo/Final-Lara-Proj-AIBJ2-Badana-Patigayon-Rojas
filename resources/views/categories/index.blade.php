@@ -9,6 +9,8 @@
                 <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
             @endif
 
+            <a href="{{ route('categories.create') }}" class="inline-block mb-4 px-4 py-2 bg-gray-800 text-white rounded-md">+ Add Category</a>
+
             <form method="GET" action="{{ route('categories.index') }}" class="mb-4">
                 <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Search categories..."
                        autocomplete="off" class="border-gray-300 rounded-md shadow-sm w-64">
