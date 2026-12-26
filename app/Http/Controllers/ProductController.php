@@ -87,6 +87,11 @@ class ProductController extends Controller
     {
         Gate::authorize('delete-records');
 
+        if ($product->sales()->exists()) {
+    return redirect()->route('products.index')
+        ->with('success', 'This product has sales, so it was not deleted.');
+}
+
         $product->delete();
 
         return redirect()->route('products.index')->with('success', 'Product deleted successfully.');
