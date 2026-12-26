@@ -33,6 +33,7 @@
                                     <td class="px-6 py-4">{{ $category->description ?? 'None' }}</td>
                                     <td class="px-6 py-4 flex gap-3">
                                         <a href="{{ route('categories.show', $category) }}" class="text-blue-600">View</a>
+                                        <a href="{{ route('categories.edit', $category) }}" class="text-green-600">Edit</a>
                                     </td>
                                 </tr>
                             @empty

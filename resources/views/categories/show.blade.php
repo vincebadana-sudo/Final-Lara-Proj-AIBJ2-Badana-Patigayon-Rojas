@@ -9,6 +9,7 @@
                 <p><strong>Description:</strong> {{ $category->description ?? 'None' }}</p>
                 <p><strong>Added on:</strong> {{ $category->created_at->format('F j, Y') }}</p>
                 <div class="mt-4 flex gap-2">
+                    <a href="{{ route('categories.edit', $category) }}" class="px-4 py-2 bg-gray-800 text-white rounded-md">Edit</a>
                     <a href="{{ route('categories.index') }}" class="px-4 py-2 border rounded-md">Back</a>
                 </div>
             </div>
