@@ -21,6 +21,11 @@
                     <x-nav-link :href="route('sales.index')" :active="request()->routeIs('sales.*')">
                         {{ __('Sales') }}
                     </x-nav-link>
+                    @can('manage-users')
+    <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+        {{ __('Users') }}
+    </x-nav-link>
+@endcan
                 </div>
             </div>
 

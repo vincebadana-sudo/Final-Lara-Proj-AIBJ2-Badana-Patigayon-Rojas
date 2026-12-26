@@ -21,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('manage-users', fn (User $user) => $user->role === 'admin');
         Gate::define('delete-records', fn (User $user) => $user->role === 'admin');
+        \Illuminate\Support\Facades\Gate::define('access-system', fn ($user) =>
+    in_array($user->role, ['admin', 'staff'])
+        ? \Illuminate\Auth\Access\Response::allow()
+        : \Illuminate\Auth\Access\Response::deny('Your account is waiting for Admin approval.'));
     }
 }
