@@ -14,9 +14,9 @@ class ProductSeeder extends Seeder
     public function run(): void
 {
     $products = [
-        ['Iced Coffee', 90, 50], ['Iced Matcha', 110, 40], ['Iced Mocha', 105, 40],
-        ['Iced Caramel', 105, 35], ['Iced Black Coffee', 80, 60], ['Iced Biscoff', 120, 30],
-        ['Cinnamon Roll', 75, 25], ['Buko Pie', 65, 20], ['Latte', 100, 45], ['Cappuccino', 95, 45],
+        ['Iced Coffee', 59, 50], ['Iced Matcha', 59, 40], ['Iced Mocha', 59, 40],
+        ['Iced Caramel', 59, 35], ['Iced Black Coffee', 59, 60], ['Iced Biscoff', 59, 30],
+        ['Cinnamon Roll', 39, 25], ['Buko Pie', 39, 20], ['Latte', 59, 45], ['Cappuccino', 59, 45],
     ];
 
     foreach ($products as [$name, $price, $stock]) {
