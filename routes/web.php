@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SaleController;
@@ -52,6 +53,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('can:access-system')->group(function () {
         Route::resource('sales', SaleController::class);
         Route::resource('products', ProductController::class);
+        Route::resource('categories', CategoryController::class);
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -12,7 +12,18 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Lato', ...defaultTheme.fontFamily.sans],
+                serif: ['"Playfair Display"', ...defaultTheme.fontFamily.serif],
+            },
+            // Same colors as the Home page
+            colors: {
+                cafe: {
+                    dark: '#2B1A12',
+                    brown: '#4A2A14',
+                    accent: '#c8873a',
+                    button: '#a96e2c',
+                    cream: '#FAF3E6',
+                },
             },
         },
     },
